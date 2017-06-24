@@ -86,7 +86,7 @@ export const fetchChatRoom = payload => {
 };
 ````
 server nhận được thông báo LOAD_CHAT_ROOM sẽ xóa các thông báo cho người dùng đó ở phòng đó và phát ra STATUS_CHANGE cho client cập nhật thông báo 
-###SERVER
+### SERVER
 ````
 socket.on("LOAD_CHAT_ROOM", function (data) {
             MessageStatus.findOne({
