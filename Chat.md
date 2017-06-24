@@ -9,14 +9,14 @@ và lưu giá trị id user đó vào 1 dictionary để xử lý sau
         });`
 
 ### SERVER
-`
-socket.on("ONLINE", function (data) {
-            User.findById(data.userId).then(function (result) {
-                result.check = true;
-                result.save();
 
-                user[socket.id] = result.id;
+`socket.on("ONLINE", function (data) {`
+            `User.findById(data.userId).then(function (result) {`
+                `result.check = true;`
+                `result.save();`
 
-            })
-        });
-`
+                `user[socket.id] = result.id;`
+
+            `})`
+        `});`
+
