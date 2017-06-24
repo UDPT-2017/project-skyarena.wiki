@@ -170,6 +170,7 @@ socket.on("NEW_MESSAGE", function (data) {
         });
 ````
 client nhận được CREATED_MESSAGE nếu như ở đúng phòng đó sẽ cập nhật thêm 1 tin nhắn mới
+### CLIENT
 ````
  socket.on('CREATED_MESSAGE', (data) => {
             if (this.props.state.chat && this.props.state.chat.id === data.id) {
@@ -178,6 +179,7 @@ client nhận được CREATED_MESSAGE nếu như ở đúng phòng đó sẽ c�
 }
 ````
 client nhận được CREATED_MESSAGE_STATUS sẽ phát ra tín hiệu LOAD_CHAT_ROOM cho chính phòng đang ở nếu như thông báo này cho phòng đó thì sẽ xóa như trên
+### CLIENT
 ````
 socket.on('CREATED_MESSAGE_STATUS', () => {
             if (this.props.state.chat) {
