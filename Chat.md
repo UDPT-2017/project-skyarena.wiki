@@ -8,7 +8,7 @@ socket.emit("ONLINE", {
             userId: this.props.user.id
         });
 `
-###SERVER
+### SERVER
 `
 socket.on("ONLINE", function (data) {
             User.findById(data.userId).then(function (result) {
