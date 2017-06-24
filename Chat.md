@@ -3,11 +3,11 @@ người dùng sẽ có giá trị check để kiểm tra xem người dùng có
 và lưu giá trị id user đó vào 1 dictionary để xử lý sau
 
 ###CLIENT
-`
-socket.emit("ONLINE", {
+
+`socket.emit("ONLINE", {
             userId: this.props.user.id
-        });
-`
+        });`
+
 ### SERVER
 `
 socket.on("ONLINE", function (data) {
