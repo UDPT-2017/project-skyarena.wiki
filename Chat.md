@@ -1,7 +1,7 @@
 # Online chat
 người dùng sẽ có giá trị check để kiểm tra xem người dùng có online hay không, nếu người dùng vào trang để chat thì socket io sẽ phát tín hiệu ONLINE cho server đồng thời gửi id theo. Server sẽ cập nhật trạng thái cho user đó là online 
 và lưu giá trị id user đó vào 1 dictionary để xử lý sau
-
+## ONLINE
 ### CLIENT
 ````
 socket.emit("ONLINE", {
@@ -43,6 +43,7 @@ socket.on('UPDATE_USER_ONLINE', () => {
             this.props.actions.fetchOnlineStatus();
         });
 ````
+## THÔNG BÁO VÀ TIN NHẮN MỚI
 người dùng khi load trang này cũng nhận được thông báo các tin nhắn mà người dùng chưa xem và trạng thái online của bạn mình 
 
 ````
@@ -187,4 +188,36 @@ socket.on('CREATED_MESSAGE_STATUS', () => {
                 });
             }
         });
+````
+## OFFLINE
+khi socket disconnect server sẽ lấy id của socket tìm id user offline đó nhờ vào dictionary lưu ở trên
+````
+socket.on('disconnect', function () {
+            var id = user[socket.id];
+            delete user[socket.id];
+
+            User.findOne({
+                where: {
+                    id: id
+                },
+                include: [{
+                    model: Friend,
+                    as: "friends",
+                    foreignKey: "userId"
+                }]
+            }).then(function (user) {
+                if (user) {
+                    user.check = false;
+                    user.save().then(function () {
+                        user.friends.map(function (friend) {
+                            if (friend.check) {
+                                socket.broadcast.to(friend.messageRoomId.toString()).emit('UPDATE_USER_ONLINE');
+                            }
+                        })
+                    });
+                }
+            })
+        })
+
+    })
 ````
